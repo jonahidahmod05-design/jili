@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Super Ace 2 - Royal Cards</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100vw;
+    height: 100dvh;
+    padding-bottom: 40px;
+    overflow: hidden;
+  }
+
+  #game-container {
+    width: 100%;
+    max-width: 430px;
+    height: calc(100dvh - 40px);
+    max-height: 850px;
+    background: radial-gradient(circle at center, #113825 0%, #061810 70%, #000000 100%);
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .entry-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, #2b0909 0%, #091c12 55%, #000000 100%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 14px;
+    text-align: center;
+  }
+
+  .entry-overlay.hidden {
+    display: none;
+  }
+
+  .entry-top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .entry-mini-btn {
+    background: linear-gradient(180deg, #3b2314 0%, #1a0c05 100%);
+    border: 1.5px solid #ffd700;
+    color: #ffd700;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .entry-center-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .entry-logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #fff799 0%, #ffaa00 50%, #cc5500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .entry-sub {
+    font-size: 13px;
+    color: #f3e5ab;
+    font-weight: 700;
+  }
+
+  .entry-user-info {
+    font-size: 12px;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  .red-wallet-card {
+    width: 100%;
+    background: linear-gradient(145deg, #e11d48 0%, #991b1b 65%, #450a0a 100%);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-weight: 900;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.55);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: transform 0.15s;
+  }
+
+  .red-wallet-card:active {
+    transform: scale(0.97);
+  }
+
+  .red-wallet-badge {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .entry-actions-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .entry-feature-btn {
+    background: linear-gradient(180deg, #4a0e0e 0%, #1f0404 100%);
+    border: 1.5px solid #ffd700;
+    color: #fff3c4;
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .entry-play-btn {
+    width: 100%;
+    max-width: 240px;
+    padding: 13px 20px;
+    border-radius: 30px;
+    border: 2px solid #fff6b3;
+    background: linear-gradient(180deg, #fff066 0%, #ff9900 55%, #b45309 100%);
+    color: #1f0b00;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(255, 185, 20, 0.75);
+    cursor: pointer;
+  }
+
+  .top-header {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #2b0909 0%, #120303 100%);
+    border-bottom: 2px solid #ffd700;
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+    z-index: 10;
+  }
+
+  .header-top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    gap: 5px;
+  }
+
+  .header-action-btn {
+    background: linear-gradient(180deg, #4a1e08 0%, #1c0b03 100%);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .header-wallet-btn {
+    background: linear-gradient(180deg, #e11d48 0%, #881337 100%);
+    border: 1px solid #ffd700;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .game-logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #fff799 0%, #ffaa00 50%, #cc5500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+    line-height: 1.15;
+  }
+
+  .jackpot-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .jp-box {
+    flex: 1;
+    background: linear-gradient(180deg, #4a0e0e, #1f0404);
+    border: 1.5px solid #ffd700;
+    border-radius: 6px;
+    padding: 3px 4px;
+    text-align: center;
+  }
+
+  .jp-title {
+    font-size: 9px;
+    font-weight: bold;
+    color: #ffd700;
+    text-transform: uppercase;
+  }
+
+  .jp-val {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .multiplier-bar {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.85), transparent);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    z-index: 9;
+  }
+
+  .mult-item {
+    padding: 3px 12px;
+    border-radius: 15px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #888;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  .mult-item.active {
+    color: #000;
+    background: linear-gradient(180deg, #fff066, #ff9900);
+    border-color: #ffffff;
+    box-shadow: 0 0 12px #ffaa00;
+  }
+
+  .grid-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    max-height: 430px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 2.5px solid #d4af37;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+    overflow: hidden;
+    perspective: 750px;
+  }
+
+  .card {
+    background: linear-gradient(160deg, #ffffff 0%, #f1ece1 65%, #e2d8c3 100%);
+    border-radius: 6px;
+    border: 2px solid #b8942e;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.65);
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .card.drop-anim {
+    animation: dropFromTop 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes dropFromTop {
+    0% {
+      transform: translateY(-160%);
+      opacity: 0.2;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .card.pulse-before-flip {
+    z-index: 8;
+    animation: pulseBeforeFlip 1s ease-in-out forwards;
+  }
+
+  @keyframes pulseBeforeFlip {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.13); }
+    80% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+
+  .card.flip-anim {
+    z-index: 8;
+    animation: cardFlip3D 0.48s ease-in-out forwards;
+  }
+
+  @keyframes cardFlip3D {
+    0% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(90deg) scale(1.1); }
+    100% { transform: rotateY(0deg) scale(1.04); }
+  }
+
+  .card.flip-cash-card {
+    background: linear-gradient(155deg, #3b0764 0%, #9d174d 55%, #f59e0b 100%);
+    border: 2px solid #fff176;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.9);
+  }
+
+  .flip-cash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 3;
+    gap: 2px;
+  }
+
+  .flip-cash-label {
+    font-size: 8px;
+    font-weight: 900;
+    color: #fff176;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  .flip-cash-amount {
+    font-size: 10px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 1px 3px #000;
+  }
+
+  .card.break-fall {
+    z-index: 9;
+    pointer-events: none;
+    animation: cardBreakAndFall 0.44s cubic-bezier(0.55, 0.06, 0.68, 0.53) forwards;
+  }
+
+  @keyframes cardBreakAndFall {
+    0% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+      filter: brightness(1.35);
+    }
+    35% {
+      transform: translateY(-8%) scale(1.15) rotate(-5deg);
+      opacity: 0.92;
+      box-shadow: 0 0 18px #ffd700;
+    }
+    70% {
+      transform: translateY(55%) scale(0.78) rotate(12deg);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(155%) scale(0.35) rotate(-18deg);
+      opacity: 0;
+    }
+  }
+
+  .card.refill-drop {
+    z-index: 7;
+    animation: refillDropFromTop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  }
+
+  @keyframes refillDropFromTop {
+    0% {
+      transform: translateY(-220%) scale(0.92);
+      opacity: 0.15;
+    }
+    75% {
+      transform: translateY(6%) scale(1.03);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .card.has-full-art {
+    padding: 0;
+  }
+
+  .card.scatter-card {
+    background: radial-gradient(circle at top, #fff176 0%, #ff8f00 55%, #b71c1c 100%);
+    border: 2px solid #ffd700;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+  }
+
+  .scatter-float-tag {
+    position: relative;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 900;
+    text-shadow: 0 1px 3px #000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.4px;
+  }
+
+  .scatter-badge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .scatter-crown {
+    font-size: 16px;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .card.golden {
+    background: linear-gradient(135deg, #fff8b0 0%, #fbc02d 50%, #e65100 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.85);
+  }
+
+  .card.wild {
+    background: radial-gradient(circle, #ff0044 0%, #7a001f 100%);
+    border: 2px solid #ffd700;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    box-shadow: 0 0 14px #ff0055;
+  }
+
+  .card.wild .wild-text {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 2px 3px #000;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
+  .card.win-highlight {
+    animation: pulseWin 0.5s infinite alternate;
+    border-color: #00ff66;
+    z-index: 5;
+  }
+
+  @keyframes pulseWin {
+    from { box-shadow: 0 0 8px #00ff66; }
+    to { box-shadow: 0 0 18px #ffd700; }
+  }
+
+  .card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    z-index: 2;
+  }
+
+  .card-art-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    margin-top: 1px;
+    overflow: hidden;
+  }
+
+  .card-art-box svg {
+    width: 100%;
+    height: 100%;
+    max-height: 56px;
+  }
+
+  .card-royal-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    z-index: 1;
+  }
+
+  .suit-red { color: #d32f2f; }
+  .suit-black { color: #111111; }
+
+  .win-display-bar {
+    flex-shrink: 0;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.72), transparent);
+    padding: 4px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffd700;
+    letter-spacing: 0.4px;
+    min-height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9;
+  }
+
+  .bottom-controls {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #1b0c06 0%, #090503 65%, #000000 100%);
+    border-top: 1.5px solid rgba(255, 215, 0, 0.35);
+    padding: 6px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+  }
+
+  .action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .side-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .side-btn-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .side-round-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #5a4236, #241711 75%);
+    border: 1.5px solid #c99b38;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 235, 160, 0.35);
+    color: #ffd700;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+    transition: transform 0.12s, border-color 0.2s;
+  }
+
+  .side-round-btn:active {
+    transform: scale(0.9);
+  }
+
+  .side-round-btn.active {
+    border-color: #00ff66;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.65);
+    color: #00ff66;
+  }
+
+  .side-caption {
+    font-size: 10px;
+    font-weight: 700;
+    color: #d8c7a3;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .side-caption.muted {
+    color: #8f8472;
+  }
+
+  .spin-ring-outer {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(145deg, #fff3a1, #d49b1a 55%, #7a4b00 100%);
+    box-shadow: 0 0 18px rgba(255, 185, 20, 0.65), 0 4px 10px rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .spin-btn {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff89a, #ffbe1a 58%, #d96b00 100%);
+    border: 2px solid #fff2b2;
+    box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(120, 40, 0, 0.6);
+    color: #3b1700;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.05;
+    transition: transform 0.12s;
+    touch-action: manipulation;
+  }
+
+  .spin-btn:active {
+    transform: scale(0.93);
+  }
+
+  .spin-btn:disabled {
+    filter: grayscale(0.75);
+    cursor: not-allowed;
+  }
+
+  .balance-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .lv-badge {
+    background: #2c2419;
+    border: 1px solid #8a6d2b;
+    color: #ffd700;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+
+  .bal-text {
+    color: #b8b8b8;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .bal-val {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 14px;
+  }
+
+  .combo-toast {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(180deg, #ffea00, #ff6d00);
+    color: #000;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 25px #ff9100;
+    z-index: 20;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .combo-toast.show {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .bet-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+    z-index: 50;
+  }
+
+  .bet-modal-backdrop.open {
+    display: flex;
+  }
+
+  .bet-modal-panel {
+    width: 100%;
+    max-width: 350px;
+    background: linear-gradient(180deg, #2b180e 0%, #120804 100%);
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9);
+  }
+
+  .bet-modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .bet-back-btn {
+    background: linear-gradient(180deg, #e53935 0%, #8e0000 100%);
+    color: #ffffff;
+    border: 1.5px solid #ffd700;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .bet-modal-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffd700;
+  }
+
+  .bet-option-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .bet-option-btn {
+    background: linear-gradient(180deg, #3b2416 0%, #1b0f09 100%);
+    border: 1.5px solid #9c721f;
+    border-radius: 8px;
+    color: #fff3c4;
+    padding: 9px 4px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .bet-option-btn.selected {
+    background: linear-gradient(180deg, #fff066 0%, #ff9900 100%);
+    border-color: #ffffff;
+    color: #1a0b00;
+  }
+</style>
+</head>
+<body>
+
+<div id="game-container">
+  <div class="entry-overlay" id="entry-screen">
+    <div class="entry-top-bar">
+      <button type="button" class="entry-mini-btn" onclick="openBetModal()">বেট মেনু</button>
+      <button type="button" class="entry-mini-btn" onclick="claimFreeSpinBonus()">ফ্রি বোনাস</button>
+    </div>
+
+    <div class="entry-center-box">
+      <div class="entry-logo">SUPER ACE 2</div>
+      <div class="entry-sub">গেমে প্রবেশ করতে নিচের বাটনগুলো ব্যবহার করুন</div>
+      <div class="entry-user-info" id="entry-user-info">খেলোয়াড়: Guest | ব্যালেন্স: ৳ 0.00</div>
+    </div>
+
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+      <div class="red-wallet-card" onclick="openWalletCardView()">
+        <span>লাল ওয়ালেট কার্ড</span>
+        <span class="red-wallet-badge" id="entry-wallet-badge">৳ 0.00</span>
+      </div>
+
+      <div class="entry-actions-grid">
+        <button type="button" class="entry-feature-btn" onclick="triggerBuyBonus()">BUY BONUS</button>
+        <button type="button" class="entry-feature-btn" onclick="claimFreeSpinBonus()">FREE GAMES</button>
+      </div>
+      <button type="button" class="entry-play-btn" onclick="enterGame()">PLAY</button>
+    </div>
+  </div>
+
+  <div class="top-header">
+    <div class="header-top-strip">
+      <button type="button" class="header-action-btn" onclick="backToEntryScreen()">← লবি</button>
+      <button type="button" class="header-wallet-btn" onclick="openWalletCardView()">ওয়ালেট</button>
+      <button type="button" class="header-action-btn" onclick="triggerBuyBonus()">BUY BONUS</button>
+      <button type="button" class="header-action-btn" onclick="claimFreeSpinBonus()">FREE SPIN</button>
+    </div>
+    <div class="game-logo">SUPER ACE 2 STACK</div>
+    <div class="jackpot-row">
+      <div class="jp-box">
+        <div class="jp-title">GRAND</div>
+        <div class="jp-val">৳ 28,681.37</div>
+      </div>
+      <div class="jp-box">
+        <div class="jp-title">MAJOR</div>
+        <div class="jp-val">৳ 7,495.95</div>
+      </div>
+      <div class="jp-box">
+        <div class="jp-title">MINI</div>
+        <div class="jp-val">৳ 347.45</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="multiplier-bar">
+    <div class="mult-item active" id="mult-1">x1</div>
+    <div class="mult-item" id="mult-2">x2</div>
+    <div class="mult-item" id="mult-3">x3</div>
+    <div class="mult-item" id="mult-5">x5</div>
+  </div>
+
+  <div class="grid-wrapper">
+    <div class="card-grid" id="card-grid"></div>
+    <div class="combo-toast" id="combo-toast">COMBO x2!</div>
+  </div>
+
+  <div class="win-display-bar" id="win-bar">
+    WIN: ৳ 0.00
+  </div>
+
+  <div class="bottom-controls">
+    <div class="action-row">
+      <div class="side-group">
+        <div class="side-btn-wrap">
+          <button type="button" class="side-round-btn" onclick="changeBet(-1)" title="Bet Down">⚙</button>
+          <span class="side-caption muted">Bet -</span>
+        </div>
+
+        <div class="side-btn-wrap">
+          <button type="button" class="side-round-btn" onclick="openBetModal()" title="Bet Menu">🪙</button>
+          <span class="side-caption" id="bet-display">Bet ৳10</span>
+        </div>
+      </div>
+
+      <div class="spin-ring-outer">
+        <button type="button" class="spin-btn" id="spin-btn" onclick="startSpin()">
+          <span>↻</span>
+          <span style="font-size:10px;">SPIN</span>
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-btn-wrap">
+          <button type="button" class="side-round-btn" id="auto-btn" onclick="toggleAuto()" title="Auto Spin">⟳</button>
+          <span class="side-caption muted" id="auto-label">Autoplay</span>
+        </div>
+
+        <div class="side-btn-wrap">
+          <button type="button" class="side-round-btn" id="turbo-btn" onclick="toggleTurbo()" title="Turbo Speed">⚡</button>
+          <span class="side-caption muted" id="turbo-label">Turbo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="balance-bar">
+      <div>
+        <span class="lv-badge" id="player-name-badge">Guest</span>
+        <span class="bal-text">BALANCE</span>
+      </div>
+      <span class="bal-val" id="balance-display">৳ 0.00</span>
+    </div>
+  </div>
+
+  <div class="bet-modal-backdrop" id="bet-modal">
+    <div class="bet-modal-panel">
+      <div class="bet-modal-top">
+        <button type="button" class="bet-back-btn" id="bet-back-btn" onclick="closeBetModal()">← ব্যাক</button>
+        <span class="bet-modal-title">বেট সিলেক্ট করুন</span>
+      </div>
+      <div class="bet-option-grid" id="bet-option-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDKs (Compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+  const KING_IMAGE_URL = "https://i.postimg.cc/P5W0LZx8/file-0000000022108211b880ff83986868c8.png";
+  const QUEEN_IMAGE_URL = "https://i.postimg.cc/5ytfggXT/file-00000000a3148211bf387a9ff637f654.png";
+  const ACE_IMAGE_URL = "https://i.postimg.cc/7LTDQbPm/file-00000000ae908211ab68c7060d0f4906.png";
+  const JACK_IMAGE_URL = "https://i.postimg.cc/qvDyZwfH/file-0000000026a8821183f96adfc86e2210.png";
+  const WILD_FRONT_IMAGE_URL = "https://i.postimg.cc/PqcdYp1C/file-000000004b748211b14a080a043ac3e6.png";
+  const SCATTER_IMAGE_URL = "https://i.postimg.cc/63DF5CCJ/file-00000000a6b0821192ee7090f7c2a4aa.png";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC0oyxmcovJ2HeCIrH-5ycLyeNV-Eb4AJU",
+    authDomain: "facebook-boost-and-post.firebaseapp.com",
+    projectId: "facebook-boost-and-post",
+    storageBucket: "facebook-boost-and-post.firebasestorage.app",
+    messagingSenderId: "575755901748",
+    appId: "1:575755901748:web:847b8d735579a60d6c6361",
+    measurementId: "G-Q040B1EW8M"
+  };
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  const db = firebase.firestore();
+
+  const DIRECT_OPEN_TEST_BALANCE = 10000.00;
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const receivedUserPhone = (urlParams.get('user_phone') || '').trim();
+  const receivedUserName = (urlParams.get('user_name') || 'Guest').trim();
+  const rawUrlBalance = urlParams.get('user_balance');
+  const hasUrlBalanceParam = rawUrlBalance !== null && rawUrlBalance.trim() !== '' && Number.isFinite(parseFloat(rawUrlBalance));
+  const parsedUrlBalance = hasUrlBalanceParam ? Number(parseFloat(rawUrlBalance).toFixed(2)) : null;
+  const receivedPlatform = (urlParams.get('platform') || '').trim();
+
+  const enteredViaLink = Boolean(receivedUserPhone || hasUrlBalanceParam || receivedPlatform);
+
+  let balance = enteredViaLink
+    ? (hasUrlBalanceParam ? parsedUrlBalance : 0.00)
+    : DIRECT_OPEN_TEST_BALANCE;
+
+  let syncQueue = Promise.resolve();
+  const uniqueDeviceSessionId = (receivedUserPhone || receivedUserName || 'guest').replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + Math.random().toString(36).slice(2, 8);
+  let spinClickCount = 0;
+  let isCurrentlyInsideGame = false;
+
+  let adminWinRatePer100 = 50;
+  let adminPayoutPercent = 30;
+  let adminLockedMultiplier = 1;
+  let adminScatterCountPer100 = 2;
+  let adminScatterMult = 10;
+  let adminPayoutSources = ['NORMAL_COMBO', 'SCATTER_BONUS', 'FLIP_WALLET'];
+
+  let tenBlockSpinIndex = 0;
+  let tenBlockPlan = [];
+  let lastPlanWinRate = null;
+
+  let hundredCycleSpinIndex = 0;
+  let hundredScatterPlan = [];
+  let lastPlanScatterCount = null;
+
+  function highlightMultiplierBadge(mult) {
+    const val = Number(mult);
+    const ids = ['mult-1', 'mult-2', 'mult-3', 'mult-5'];
+    const map = { 1: 'mult-1', 2: 'mult-2', 3: 'mult-3', 5: 'mult-5' };
+    const activeId = map[val] || 'mult-1';
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        if (id === activeId) el.classList.add('active');
+        else el.classList.remove('active');
+      }
+    });
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildTenBlockPlan(ratePer100) {
+    const cleanRate = Math.max(0, Math.min(100, Number(ratePer100) || 0));
+    const winCount = Math.max(0, Math.min(10, Math.round((cleanRate / 100) * 10)));
+    const slots = Array(10).fill(false);
+    const order = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (let i = 0; i < winCount; i++) {
+      slots[order[i]] = true;
+    }
+    return slots;
+  }
+
+  function consumeTenBlockWinResult(ratePer100) {
+    if (lastPlanWinRate !== ratePer100 || tenBlockPlan.length !== 10 || tenBlockSpinIndex >= 10) {
+      tenBlockPlan = buildTenBlockPlan(ratePer100);
+      tenBlockSpinIndex = 0;
+      lastPlanWinRate = ratePer100;
+    }
+    const result = Boolean(tenBlockPlan[tenBlockSpinIndex]);
+    tenBlockSpinIndex++;
+    return result;
+  }
+
+  function buildHundredScatterPlan(countPer100) {
+    const cleanCount = Math.max(0, Math.min(100, Math.floor(Number(countPer100) || 0)));
+    const slots = Array(100).fill(false);
+    const indices = Array.from({ length: 100 }, (_, i) => i);
+    const shuffled = shuffleArray(indices);
+    for (let i = 0; i < cleanCount; i++) {
+      slots[shuffled[i]] = true;
+    }
+    return slots;
+  }
+
+  function consumeHundredScatterResult(countPer100) {
+    if (lastPlanScatterCount !== countPer100 || hundredScatterPlan.length !== 100 || hundredCycleSpinIndex >= 100) {
+      hundredScatterPlan = buildHundredScatterPlan(countPer100);
+      hundredCycleSpinIndex = 0;
+      lastPlanScatterCount = countPer100;
+    }
+    const result = Boolean(hundredScatterPlan[hundredCycleSpinIndex]);
+    hundredCycleSpinIndex++;
+    return result;
+  }
+
+  function calculateNormalWinAmount(bet, payoutPercent = adminPayoutPercent, mult = adminLockedMultiplier) {
+    const safeBet = Math.max(0, Number(bet) || 0);
+    const safePct = Math.max(0, Number(payoutPercent) || 0);
+    const safeMult = Math.max(1, Number(mult) || 1);
+    return Number((safeBet * (safePct / 100) * safeMult).toFixed(2));
+  }
+
+  function calculateScatterWinAmount(bet, scatterMult = adminScatterMult) {
+    const safeBet = Math.max(0, Number(bet) || 0);
+    const safeMult = Math.max(1, Number(scatterMult) || 1);
+    return Number((safeBet * safeMult).toFixed(2));
+  }
+
+  function markUserEnteredLiveGame(currentBetAmount = BET_STEPS[betIndex]) {
+    isCurrentlyInsideGame = true;
+    db.collection('tash_active_players').doc(uniqueDeviceSessionId).set({
+      playerId: uniqueDeviceSessionId,
+      userName: receivedUserName || 'Guest',
+      userPhone: receivedUserPhone || 'N/A',
+      balance: Number(balance.toFixed(2)),
+      currentBet: Number(Number(currentBetAmount || 0).toFixed(2)),
+      platform: receivedPlatform || (enteredViaLink ? 'bdt333' : 'direct_open'),
+      gameName: 'Super Ace 2',
+      enteredAt: Date.now(),
+      lastActiveAt: Date.now()
+    }, { merge: true }).catch((err) => {
+      console.log('লাইভ ইউজার আইডি যুক্ত করতে সমস্যা:', err);
+    });
+  }
+
+  function removeUserFromLiveGame() {
+    isCurrentlyInsideGame = false;
+    db.collection('tash_active_players').doc(uniqueDeviceSessionId).delete().catch((err) => {
+      console.log('লাইভ ইউজার আইডি সরাতে সমস্যা:', err);
+    });
+  }
+
+  function recordEachSpinDocumentToAdmin(betAmount, winAmount, lossAmount, balanceAfter, payoutSource = 'NONE') {
+    spinClickCount++;
+    const safeBet = Number(Number(betAmount || 0).toFixed(2));
+    const safeWin = Number(Number(winAmount || 0).toFixed(2));
+    const safeLoss = Number(Number(lossAmount || 0).toFixed(2));
+    const safeBal = Number(Number(balanceAfter || 0).toFixed(2));
+
+    db.collection('tash_game_logs').add({
+      playerId: uniqueDeviceSessionId,
+      clickNumber: spinClickCount,
+      userName: receivedUserName || 'Guest',
+      userPhone: receivedUserPhone || 'N/A',
+      betAmount: safeBet,
+      winAmount: safeWin,
+      lossAmount: safeLoss,
+      balanceAfter: safeBal,
+      payoutSource: payoutSource,
+      gameName: 'Super Ace 2',
+      platform: receivedPlatform || (enteredViaLink ? 'bdt333' : 'direct_open'),
+      createdAt: Date.now(),
+      timestamp: firebase.firestore.FieldValue.serverTimestamp()
+    }).catch((err) => {
+      console.log('বাজির ডকুমেন্ট সেভ করতে সমস্যা:', err);
+    });
+
+    if (isCurrentlyInsideGame) {
+      db.collection('tash_active_players').doc(uniqueDeviceSessionId).set({
+        playerId: uniqueDeviceSessionId,
+        userName: receivedUserName || 'Guest',
+        userPhone: receivedUserPhone || 'N/A',
+        balance: safeBal,
+        currentBet: safeBet,
+        lastActiveAt: Date.now()
+      }, { merge: true }).catch(() => {});
+    }
+  }
+
+  window.addEventListener('pagehide', () => {
+    removeUserFromLiveGame();
+  });
+  window.addEventListener('beforeunload', () => {
+    removeUserFromLiveGame();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isCurrentlyInsideGame) {
+      removeUserFromLiveGame();
+    }
+  });
+
+  function applyAdminControlData(data = {}) {
+    if (data.winPercent !== undefined && data.winPercent !== null && data.winPercent !== '' && Number.isFinite(Number(data.winPercent))) {
+      adminWinRatePer100 = Math.max(0, Math.min(100, Number(data.winPercent)));
+    }
+
+    if (data.payoutPercent !== undefined && data.payoutPercent !== null && data.payoutPercent !== '' && Number.isFinite(Number(data.payoutPercent))) {
+      adminPayoutPercent = Math.max(0, Number(data.payoutPercent));
+    }
+
+    const rawMult = data.targetMultiplier ?? data.multiplier ?? data.super_ace_multiplier;
+    if (rawMult === undefined || rawMult === null || rawMult === '' || rawMult === 'auto') {
+      adminLockedMultiplier = 1;
+    } else {
+      const parsedMult = Number(rawMult);
+      adminLockedMultiplier = (Number.isFinite(parsedMult) && parsedMult > 0) ? parsedMult : 1;
+    }
+
+    if (data.scatterCount !== undefined && data.scatterCount !== null && data.scatterCount !== '' && Number.isFinite(Number(data.scatterCount))) {
+      adminScatterCountPer100 = Math.max(0, Math.min(100, Math.floor(Number(data.scatterCount))));
+    }
+
+    if (data.scatterMult !== undefined && data.scatterMult !== null && data.scatterMult !== '' && Number.isFinite(Number(data.scatterMult))) {
+      adminScatterMult = Math.max(1, Number(data.scatterMult));
+    }
+
+    if (Array.isArray(data.payoutSources) && data.payoutSources.length > 0) {
+      adminPayoutSources = data.payoutSources;
+    } else if (typeof data.payoutSource === 'string' && data.payoutSource.trim() !== '') {
+      adminPayoutSources = [data.payoutSource.trim()];
+    }
+
+    highlightMultiplierBadge(adminLockedMultiplier);
+  }
+
+  function listenToAdminGameSettings() {
+    db.collection('admin_settings').doc('game_control').onSnapshot((doc) => {
+      if (doc.exists) {
+        applyAdminControlData(doc.data() || {});
+      }
+    }, (err) => {
+      console.log('admin_settings লোড করতে সমস্যা:', err);
+    });
+  }
+
+  const playerNameBadgeEl = document.getElementById('player-name-badge');
+  const entryUserInfoEl = document.getElementById('entry-user-info');
+  const entryWalletBadgeEl = document.getElementById('entry-wallet-badge');
+
+  function formatMoney(amount) {
+    const safeVal = Number.isFinite(amount) ? amount : 0;
+    return `৳ ${safeVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function updateBalanceUI() {
+    balance = Number(balance.toFixed(2));
+    balanceEl.textContent = formatMoney(balance);
+    if (entryUserInfoEl) {
+      entryUserInfoEl.textContent = `খেলোয়াড়: ${receivedUserName || 'Guest'} | ব্যালেন্স: ${formatMoney(balance)}`;
+    }
+    if (entryWalletBadgeEl) {
+      entryWalletBadgeEl.textContent = formatMoney(balance);
+    }
+  }
+
+  function openWalletCardView() {
+    playBeep(620, 0.08);
+    winBarEl.textContent = `লাল ওয়ালেট কার্ড: ${formatMoney(balance)}`;
+    if (entryUserInfoEl) {
+      entryUserInfoEl.textContent = `লাল ওয়ালেট (${receivedUserName || 'Guest'}): ${formatMoney(balance)}`;
+    }
+  }
+
+  function syncMainAccountBalance(newBalance) {
+    const cleanBalance = Number(Math.max(0, newBalance).toFixed(2));
+    balance = cleanBalance;
+    updateBalanceUI();
+
+    if (!enteredViaLink || !receivedUserPhone) return;
+
+    syncQueue = syncQueue.then(() => {
+      return db.collection('users_chats').doc(receivedUserPhone).set({
+        balance: cleanBalance,
+        lastGameSyncAt: Date.now(),
+        lastGameName: 'Super Ace 2',
+        platform: receivedPlatform || 'bdt333'
+      }, { merge: true });
+    }).catch((err) => {
+      console.log('মূল অ্যাকাউন্ট ব্যালেন্স আপডেটে সমস্যা:', err);
+    });
+  }
+
+  function listenToMainAccountBalance() {
+    if (!enteredViaLink || !receivedUserPhone) return;
+    db.collection('users_chats').doc(receivedUserPhone).onSnapshot((doc) => {
+      if (!doc.exists || isSpinning) return;
+      const data = doc.data();
+      if (data.balance !== undefined && Number.isFinite(Number(data.balance))) {
+        const latestDbBalance = Number(Number(data.balance).toFixed(2));
+        if (latestDbBalance !== balance) {
+          balance = latestDbBalance;
+          updateBalanceUI();
+        }
+      }
+    }, (err) => {
+      console.log('লাইভ ব্যালেন্স শুনতে সমস্যা:', err);
+    });
+  }
+
+  function initReceivedUserSession() {
+    playerNameBadgeEl.textContent = receivedUserName || 'Guest';
+    updateBalanceUI();
+
+    if (enteredViaLink && receivedUserPhone) {
+      db.collection('users_chats').doc(receivedUserPhone).get().then((doc) => {
+        if (doc.exists && doc.data().balance !== undefined && Number.isFinite(Number(doc.data().balance))) {
+          balance = Number(Number(doc.data().balance).toFixed(2));
+          updateBalanceUI();
+        } else if (hasUrlBalanceParam) {
+          syncMainAccountBalance(parsedUrlBalance);
+        }
+        listenToMainAccountBalance();
+      }).catch(() => {
+        listenToMainAccountBalance();
+      });
+    }
+  }
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playBeep(freq, duration, type = 'sine') {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function hasCustomImage(rank) {
+    if (rank === 'K' && KING_IMAGE_URL && KING_IMAGE_URL.trim() !== "") return KING_IMAGE_URL.trim();
+    if (rank === 'Q' && QUEEN_IMAGE_URL && QUEEN_IMAGE_URL.trim() !== "") return QUEEN_IMAGE_URL.trim();
+    if (rank === 'A' && ACE_IMAGE_URL && ACE_IMAGE_URL.trim() !== "") return ACE_IMAGE_URL.trim();
+    if (rank === 'J' && JACK_IMAGE_URL && JACK_IMAGE_URL.trim() !== "") return JACK_IMAGE_URL.trim();
+    if (rank === 'SCATTER' && SCATTER_IMAGE_URL && SCATTER_IMAGE_URL.trim() !== "") return SCATTER_IMAGE_URL.trim();
+    return null;
+  }
+
+  function getCardArtSVG(rank, suit) {
+    return `
+      <svg viewBox="0 0 80 80">
+        <text x="40" y="54" text-anchor="middle" font-size="40" font-weight="900" fill="${suit === '♥' || suit === '♦' ? '#d32f2f' : '#111111'}">${suit}</text>
+      </svg>`;
+  }
+
+  const SCATTER_CARD = { rank: 'SCATTER', suit: '♛', color: 'suit-red', payout: 4.0 };
+  const NORMAL_CARDS = [
+    { rank: 'A',  suit: '♠', color: 'suit-black', payout: 2.5 },
+    { rank: 'K',  suit: '♥', color: 'suit-red',   payout: 2.0 },
+    { rank: 'Q',  suit: '♦', color: 'suit-red',   payout: 1.5 },
+    { rank: 'J',  suit: '♣', color: 'suit-black', payout: 1.2 },
+    { rank: '10', suit: '♠', color: 'suit-black', payout: 0.8 },
+    { rank: '9',  suit: '♥', color: 'suit-red',   payout: 0.5 }
+  ];
+
+  const BET_STEPS = [
+    0.5, 1, 2,
+    3, 5, 10,
+    20, 30, 40,
+    50, 80, 100,
+    200, 500, 1000
+  ];
+  let betIndex = 5;
+  let isSpinning = false;
+  let isAuto = false;
+  let isTurbo = false;
+  let gridState = [];
+
+  const entryScreenEl = document.getElementById('entry-screen');
+  const gridEl = document.getElementById('card-grid');
+  const balanceEl = document.getElementById('balance-display');
+  const betEl = document.getElementById('bet-display');
+  const winBarEl = document.getElementById('win-bar');
+  const spinBtn = document.getElementById('spin-btn');
+  const autoBtn = document.getElementById('auto-btn');
+  const autoLabelEl = document.getElementById('auto-label');
+  const turboBtn = document.getElementById('turbo-btn');
+  const turboLabelEl = document.getElementById('turbo-label');
+  const toastEl = document.getElementById('combo-toast');
+  const betModalEl = document.getElementById('bet-modal');
+  const betOptionGridEl = document.getElementById('bet-option-grid');
+
+  function enterGame() {
+    entryScreenEl.classList.add('hidden');
+    playBeep(640, 0.09);
+    markUserEnteredLiveGame(BET_STEPS[betIndex]);
+  }
+
+  function backToEntryScreen() {
+    if (isSpinning) return;
+    isAuto = false;
+    autoBtn.classList.remove('active');
+    autoLabelEl.textContent = 'Autoplay';
+    autoLabelEl.classList.add('muted');
+    removeUserFromLiveGame();
+    entryScreenEl.classList.remove('hidden');
+    playBeep(440, 0.08);
+  }
+
+  function claimFreeSpinBonus() {
+    if (isSpinning) return;
+    enterGame();
+    showToast('FREE SPIN READY!');
+    startSpin();
+  }
+
+  function triggerBuyBonus() {
+    if (isSpinning) return;
+    const currentBet = BET_STEPS[betIndex];
+    const bonusCost = Number((currentBet * 5).toFixed(2));
+    if (balance < bonusCost) {
+      winBarEl.textContent = `বোনাস কিনতে ৳ ${bonusCost.toFixed(2)} প্রয়োজন`;
+      return;
+    }
+    enterGame();
+    syncMainAccountBalance(balance - bonusCost);
+    highlightMultiplierBadge(3);
+    showToast('BONUS x3!');
+    startSpin();
+  }
+
+  function formatBetLabel(val) {
+    return val === 0.5 ? '50 পয়সা' : `৳${val}`;
+  }
+
+  function updateBetDisplay() {
+    const val = BET_STEPS[betIndex];
+    betEl.textContent = val === 0.5 ? 'Bet 50 পয়সা' : `Bet ৳${val}`;
+  }
+
+  function openBetModal() {
+    if (isSpinning) return;
+    renderBetOptions();
+    betModalEl.classList.add('open');
+    playBeep(560, 0.07);
+  }
+
+  function closeBetModal() {
+    betModalEl.classList.remove('open');
+    playBeep(400, 0.07);
+  }
+
+  function selectBetValue(index) {
+    if (isSpinning) return;
+    betIndex = index;
+    updateBetDisplay();
+    closeBetModal();
+    playBeep(680, 0.08);
+  }
+
+  function renderBetOptions() {
+    betOptionGridEl.innerHTML = '';
+    BET_STEPS.forEach((val, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bet-option-btn' + (idx === betIndex ? ' selected' : '');
+      btn.textContent = formatBetLabel(val);
+      btn.onclick = () => selectBetValue(idx);
+      betOptionGridEl.appendChild(btn);
+    });
+  }
+
+  betModalEl.addEventListener('click', (e) => {
+    if (e.target === betModalEl) {
+      closeBetModal();
+    }
+  });
+
+  function speedMs(baseMs) {
+    return isTurbo ? Math.max(120, Math.round(baseMs * 0.45)) : baseMs;
+  }
+
+  function pickPayoutSource(isWinSpin, isScatterSpin) {
+    if (isScatterSpin) return 'SCATTER_BONUS';
+    if (isWinSpin) {
+      const pool = adminPayoutSources.filter(s => s !== 'SCATTER_BONUS');
+      if (pool.length > 0) {
+        return pool[spinClickCount % pool.length];
+      }
+      return 'NORMAL_COMBO';
+    }
+    return 'NONE';
+  }
+
+  function createCardObject(baseCard, col, options = {}) {
+    const isGolden = (baseCard.rank !== 'SCATTER') && (col >= 1 && col <= 3) && Math.random() < 0.25;
+    return {
+      ...baseCard,
+      isGolden: isGolden,
+      isWild: false,
+      showFrontBeforeFlip: false,
+      shouldPulseBeforeFlip: false,
+      shouldFlip: false,
+      isFlipCashCard: false,
+      flipCashAmount: 0,
+      isWin: false,
+      isBreakingFall: Boolean(options.isBreakingFall),
+      isRefillDrop: Boolean(options.isRefillDrop),
+      shouldDrop: Boolean(options.shouldDrop)
+    };
+  }
+
+  // প্রতিবার সম্পূর্ণ এলোমেলো নতুন তাস তৈরি করা
+  function createFreshRandomCard(col, options = {}) {
+    const roll = Math.random();
+    if (roll < 0.06) {
+      return createCardObject(SCATTER_CARD, col, options);
+    }
+    const shuffledPool = shuffleArray(NORMAL_CARDS);
+    const chosen = shuffledPool[Math.floor(Math.random() * shuffledPool.length)];
+    return createCardObject(chosen, col, options);
+  }
+
+  function buildSpinGrid(isWinSpin, isScatterSpin, payoutSource, betAmount) {
+    const nextGrid = [];
+    for (let r = 0; r < 4; r++) {
+      const row = [];
+      for (let c = 0; c < 5; c++) {
+        row.push(createFreshRandomCard(c, { shouldDrop: true }));
+      }
+      nextGrid.push(row);
+    }
+
+    if (isWinSpin) {
+      const winPool = shuffleArray(NORMAL_CARDS);
+      const winSym = winPool[0];
+      for (let c = 0; c < 3; c++) {
+        nextGrid[c][c] = createCardObject(winSym, c, { shouldDrop: true });
+      }
+      if (payoutSource === 'FLIP_WALLET') {
+        const extraAmt = Number(Math.max(0.5, betAmount * 0.4).toFixed(2));
+        const flipCell = createCardObject(winPool[1] || NORMAL_CARDS[1], 3, { shouldDrop: true });
+        flipCell.isFlipCashCard = true;
+        flipCell.flipCashAmount = extraAmt;
+        nextGrid[1][3] = flipCell;
+      }
+    }
+
+    if (isScatterSpin) {
+      nextGrid[0][0] = createCardObject(SCATTER_CARD, 0, { shouldDrop: true });
+      nextGrid[1][2] = createCardObject(SCATTER_CARD, 2, { shouldDrop: true });
+      nextGrid[2][4] = createCardObject(SCATTER_CARD, 4, { shouldDrop: true });
+    }
+
+    return nextGrid;
+  }
+
+  // ভেঙে পড়া তাসের জায়গায় ওপর থেকে সম্পূর্ণ নতুন তাস পড়ে জায়গা পূরণ করা
+  function replaceBrokenCardsFromTop(currentGrid) {
+    const newGrid = [];
+    for (let r = 0; r < 4; r++) {
+      const row = [];
+      for (let c = 0; c < 5; c++) {
+        const oldCard = currentGrid[r][c];
+        if (oldCard && oldCard.isBreakingFall) {
+          row.push(createFreshRandomCard(c, { isRefillDrop: true }));
+        } else {
+          row.push({
+            ...oldCard,
+            isWin: false,
+            isBreakingFall: false,
+            isRefillDrop: false,
+            shouldDrop: false
+          });
+        }
+      }
+      newGrid.push(row);
+    }
+    return newGrid;
+  }
+
+  function initGrid() {
+    gridState = [];
+    for (let r = 0; r < 4; r++) {
+      let row = [];
+      for (let c = 0; c < 5; c++) {
+        row.push(createFreshRandomCard(c, { shouldDrop: false }));
+      }
+      gridState.push(row);
+    }
+    updateBetDisplay();
+    initReceivedUserSession();
+    listenToAdminGameSettings();
+    highlightMultiplierBadge(adminLockedMultiplier);
+    renderGrid();
+  }
+
+  function renderGrid() {
+    gridEl.innerHTML = '';
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 5; c++) {
+        const card = gridState[r][c];
+        const div = document.createElement('div');
+        div.className = 'card';
+        if (card.shouldDrop) {
+          div.classList.add('drop-anim');
+          div.style.animationDelay = `${c * 0.05 + r * 0.02}s`;
+          card.shouldDrop = false;
+        }
+        if (card.shouldPulseBeforeFlip) {
+          div.classList.add('pulse-before-flip');
+          card.shouldPulseBeforeFlip = false;
+        }
+        if (card.shouldFlip) {
+          div.classList.add('flip-anim');
+          card.shouldFlip = false;
+        }
+        if (card.isRefillDrop) {
+          div.classList.add('refill-drop');
+          div.style.animationDelay = `${c * 0.04 + r * 0.03}s`;
+          card.isRefillDrop = false;
+        }
+        if (card.isBreakingFall) {
+          div.classList.add('break-fall');
+        }
+        if (card.isFlipCashCard) div.classList.add('flip-cash-card');
+        if (card.isGolden) div.classList.add('golden');
+        if (card.isWild && !card.showFrontBeforeFlip) div.classList.add('wild');
+        if (card.rank === 'SCATTER' && !card.isWild) div.classList.add('scatter-card');
+        if (card.isWin) div.classList.add('win-highlight');
+
+        const customImgUrl = !card.isWild ? hasCustomImage(card.rank) : null;
+
+        if (card.isFlipCashCard) {
+          div.innerHTML = `
+            <div class="flip-cash-content">
+              <div class="flip-cash-label">WALLET</div>
+              <div class="flip-cash-amount">+৳${Number(card.flipCashAmount || 0).toFixed(2)}</div>
+            </div>
+          `;
+        } else if (card.isWild && card.showFrontBeforeFlip) {
+          div.classList.add('has-full-art');
+          div.innerHTML = `<img src="${WILD_FRONT_IMAGE_URL}" alt="Card Front" class="card-royal-img">`;
+        } else if (card.isWild) {
+          div.innerHTML = `<div class="wild-text">WILD</div>`;
+        } else if (customImgUrl && card.rank === 'SCATTER') {
+          div.classList.add('has-full-art');
+          div.innerHTML = `
+            <img src="${customImgUrl}" alt="SCATTER" class="card-royal-img">
+            <div class="scatter-float-tag">স্কট</div>
+          `;
+        } else if (customImgUrl) {
+          div.classList.add('has-full-art');
+          div.innerHTML = `<img src="${customImgUrl}" alt="${card.rank}" class="card-royal-img">`;
+        } else if (card.rank === 'SCATTER') {
+          div.innerHTML = `
+            <div class="scatter-badge">
+              <div class="scatter-crown">♛</div>
+              <div class="scatter-float-tag">স্কট</div>
+            </div>
+          `;
+        } else {
+          div.innerHTML = `
+            <div class="card-header-row ${card.color}">
+              <span>${card.rank}</span>
+              <span>${card.suit}</span>
+            </div>
+            <div class="card-art-box">
+              ${getCardArtSVG(card.rank, card.suit)}
+            </div>
+          `;
+        }
+        gridEl.appendChild(div);
+      }
+    }
+  }
+
+  function changeBet(dir) {
+    if (isSpinning) return;
+    betIndex = Math.max(0, Math.min(BET_STEPS.length - 1, betIndex + dir));
+    updateBetDisplay();
+    playBeep(500, 0.08);
+  }
+
+  function toggleAuto() {
+    isAuto = !isAuto;
+    autoBtn.classList.toggle('active', isAuto);
+    autoLabelEl.textContent = isAuto ? 'Auto ON' : 'Autoplay';
+    autoLabelEl.classList.toggle('muted', !isAuto);
+    if (isAuto && !isSpinning) startSpin();
+  }
+
+  function toggleTurbo() {
+    isTurbo = !isTurbo;
+    turboBtn.classList.toggle('active', isTurbo);
+    turboLabelEl.textContent = isTurbo ? 'Turbo ON' : 'Turbo';
+    turboLabelEl.classList.toggle('muted', !isTurbo);
+    playBeep(isTurbo ? 750 : 420, 0.08);
+  }
+
+  async function startSpin() {
+    const currentBet = BET_STEPS[betIndex];
+    if (isSpinning) return;
+    if (balance < currentBet) {
+      winBarEl.textContent = 'ব্যালেন্স অপর্যাপ্ত!';
+      isAuto = false;
+      autoBtn.classList.remove('active');
+      autoLabelEl.textContent = 'Autoplay';
+      autoLabelEl.classList.add('muted');
+      return;
+    }
+
+    isSpinning = true;
+    spinBtn.disabled = true;
+    const balanceAfterBet = Number((balance - currentBet).toFixed(2));
+    syncMainAccountBalance(balanceAfterBet);
+    winBarEl.textContent = 'WIN: ৳ 0.00';
+    highlightMultiplierBadge(adminLockedMultiplier);
+    playBeep(300, 0.15, 'triangle');
+
+    const isWinSpin = consumeTenBlockWinResult(adminWinRatePer100);
+    const isScatterSpin = consumeHundredScatterResult(adminScatterCountPer100);
+    const payoutSource = pickPayoutSource(isWinSpin, isScatterSpin);
+
+    gridState = buildSpinGrid(isWinSpin, isScatterSpin, payoutSource, currentBet);
+    renderGrid();
+
+    await sleep(speedMs(520));
+
+    let totalWin = 0;
+
+    if (isWinSpin) {
+      for (let c = 0; c < 3; c++) {
+        gridState[c][c].isWin = true;
+        gridState[c][c].isBreakingFall = true;
+      }
+      totalWin = Number((totalWin + calculateNormalWinAmount(currentBet, adminPayoutPercent, adminLockedMultiplier)).toFixed(2));
+
+      if (gridState[1][3] && gridState[1][3].isFlipCashCard) {
+        gridState[1][3].isWin = true;
+        gridState[1][3].shouldFlip = true;
+        gridState[1][3].isBreakingFall = true;
+        totalWin = Number((totalWin + Number(gridState[1][3].flipCashAmount || 0)).toFixed(2));
+      }
+    }
+
+    if (isScatterSpin) {
+      gridState[0][0].isWin = true;
+      gridState[0][0].isBreakingFall = true;
+      gridState[1][2].isWin = true;
+      gridState[1][2].isBreakingFall = true;
+      gridState[2][4].isWin = true;
+      gridState[2][4].isBreakingFall = true;
+      totalWin = Number((totalWin + calculateScatterWinAmount(currentBet, adminScatterMult)).toFixed(2));
+    }
+
+    const finalBalance = Number((balanceAfterBet + totalWin).toFixed(2));
+    const lossAmount = totalWin > 0 ? Number(Math.max(0, currentBet - totalWin).toFixed(2)) : Number(currentBet.toFixed(2));
+
+    recordEachSpinDocumentToAdmin(currentBet, totalWin, lossAmount, finalBalance, payoutSource);
+
+    if (totalWin > 0) {
+      renderGrid();
+      playBeep(650, 0.25, 'sine');
+      winBarEl.textContent = `WIN: ৳ ${totalWin.toFixed(2)}`;
+
+      if (isScatterSpin) {
+        showToast(`SCATTER x${adminScatterMult}!`);
+      } else if (payoutSource === 'FLIP_WALLET') {
+        showToast(`WALLET +৳${totalWin.toFixed(2)}!`);
+      } else if (adminLockedMultiplier > 1) {
+        showToast(`x${adminLockedMultiplier}!`);
+      }
+
+      await sleep(speedMs(440));
+
+      gridState = replaceBrokenCardsFromTop(gridState);
+      renderGrid();
+      playBeep(520, 0.14, 'triangle');
+      syncMainAccountBalance(finalBalance);
+
+      await sleep(speedMs(380));
+    } else {
+      winBarEl.textContent = 'WIN: ৳ 0.00';
+    }
+
+    isSpinning = false;
+    spinBtn.disabled = false;
+
+    if (isAuto) {
+      setTimeout(startSpin, speedMs(700));
+    }
+  }
+
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    setTimeout(() => toastEl.classList.remove('show'), 800);
+  }
+
+  function sleep(ms) {
+    return new Promise(res => setTimeout(res, ms));
+  }
+
+  initGrid();
+</script>
+</body>
+</html>
